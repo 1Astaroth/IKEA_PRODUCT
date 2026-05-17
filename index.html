@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Proyecto - Cama Metodología IKEA</title>
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
 <style>
+
 *{
 margin:0;
 padding:0;
@@ -17,7 +19,10 @@ body{
 font-family:'Segoe UI',Arial;
 background:#f4f9ff;
 color:#333;
+line-height:1.7;
 }
+
+/* HEADER */
 
 #header{
 background:linear-gradient(135deg,#10b981,#059669);
@@ -30,15 +35,17 @@ text-align:center;
 display:flex;
 align-items:center;
 justify-content:center;
-gap:12px;
 }
 
-.logo{
-width:40px;
+.header-content h1{
+font-size:2.5rem;
+font-weight:bold;
 }
+
+/* CONTENEDOR */
 
 .main-container{
-max-width:1200px;
+max-width:1300px;
 margin:auto;
 padding:2rem;
 }
@@ -49,6 +56,8 @@ padding:2.5rem;
 border-radius:20px;
 box-shadow:0 10px 30px rgba(0,0,0,0.1);
 }
+
+/* TITULOS */
 
 .etapa-header{
 background:#10b981;
@@ -67,9 +76,11 @@ border-radius:12px;
 margin-bottom:2rem;
 }
 
+/* TARJETAS */
+
 .cards{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
 gap:25px;
 }
 
@@ -77,7 +88,8 @@ gap:25px;
 background:#fff;
 padding:25px;
 border-radius:15px;
-box-shadow:0 5px 20px rgba(0,0,0,0.08);
+border:1px solid #e5e7eb;
+box-shadow:0 8px 25px rgba(0,0,0,0.12);
 transition:.3s;
 }
 
@@ -85,73 +97,189 @@ transition:.3s;
 transform:translateY(-10px);
 }
 
+/* IMAGENES */
+
 .card img{
 width:100%;
-height:220px;
-object-fit:contain;
-margin:15px 0;
+height:320px;
+object-fit:cover;
+margin:20px 0;
 border-radius:12px;
 cursor:pointer;
+transition:0.3s;
+}
+
+.card img:hover{
+transform:scale(1.02);
 }
 
 .multi-img{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
 gap:10px;
 }
 
 .multi-img img{
-height:120px;
+height:220px;
 object-fit:cover;
+border-radius:10px;
 }
+
+/* BOTONES */
 
 .btn-download{
 display:inline-block;
-margin-top:10px;
-padding:8px 14px;
+margin-top:15px;
+padding:10px 16px;
 background:#10b981;
 color:white;
-border-radius:6px;
+border-radius:8px;
 text-decoration:none;
+font-weight:bold;
+transition:0.3s;
 }
+
+.btn-download:hover{
+background:#059669;
+}
+
+/* CONCLUSION */
 
 .highlight-text{
 background:#ecfdf5;
 padding:1.5rem;
 border-left:7px solid #10b981;
 margin-top:2rem;
+border-radius:12px;
 }
+
+/* VIDEO */
 
 video{
 width:100%;
 border-radius:12px;
 margin-top:15px;
 }
+
+/* MODAL IMAGEN */
+
+.modal{
+display:none;
+position:fixed;
+z-index:999;
+padding-top:50px;
+left:0;
+top:0;
+width:100%;
+height:100%;
+overflow:auto;
+background:rgba(0,0,0,0.9);
+}
+
+.modal-content{
+margin:auto;
+display:block;
+width:80%;
+max-width:1000px;
+border-radius:15px;
+animation:zoom .3s;
+}
+
+@keyframes zoom{
+from{transform:scale(0.7);}
+to{transform:scale(1);}
+}
+
+.close{
+position:absolute;
+top:20px;
+right:35px;
+color:white;
+font-size:40px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.close:hover{
+color:#10b981;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+#header{
+padding:1.5rem;
+}
+
+.header-content h1{
+font-size:1.8rem;
+}
+
+.content{
+padding:1rem;
+}
+
+.card{
+padding:18px;
+}
+
+.card img{
+height:250px;
+}
+
+.multi-img img{
+height:160px;
+}
+
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header id="header">
+
 <div class="header-content">
-<img src="Producto_IKEA/LOGOIKEA.jpg" class="logo">
-<h1>🛏️ Proyecto: Cama Basada en Metodología IKEA</h1>
+<h1>Proyecto: Cama Basada en Metodología IKEA</h1>
 </div>
+
 </header>
 
 <div class="main-container">
 <div class="content">
 
-<!-- INTRODUCCIÓN -->
+<!-- INTRODUCCION -->
+
 <div class="intro-box">
+
 <h2>📦 Introducción</h2>
+
 <p>
-Este proyecto consiste en el diseño de una cama aplicando la metodología IKEA, enfocada en crear productos funcionales, desmontables y fáciles de ensamblar por el usuario.
-Para sustentar la propuesta, se realizó un análisis de datos mediante un dashboard, identificando tendencias del mercado que evidencian la alta demanda de este tipo de muebles.
+El presente proyecto consiste en el diseño y fabricación de una cama infantil inspirada en la metodología IKEA, basada en principios de funcionalidad, modularidad y facilidad de ensamblaje.
+La propuesta surge a partir de un análisis de tendencias del mercado de muebles, identificando que la categoría dormitorio representa una de las líneas de negocio con mayor relevancia dentro del catálogo de IKEA.
 </p>
+
+<br>
+
+<p>
+A través del análisis de datos mediante Power BI y bases de datos especializadas, se identificó que las camas mantienen altos niveles de satisfacción y aceptación por parte de los consumidores, incluso superando categorías como sofás y gabinetes.
+Estos resultados permitieron validar la viabilidad comercial y estratégica del diseño desarrollado.
+</p>
+
+<br>
+
+<p>
+El proyecto integra herramientas de modelado 3D, fabricación digital y diseño estructural, logrando un producto innovador, resistente y alineado con las necesidades actuales del mercado del mobiliario infantil.
+</p>
+
 </div>
 
-<!-- INVESTIGACIÓN -->
+<!-- INVESTIGACION -->
+
 <div class="etapa-header">
 <h2>📚 Investigación</h2>
 </div>
@@ -159,32 +287,65 @@ Para sustentar la propuesta, se realizó un análisis de datos mediante un dashb
 <div class="cards">
 
 <div class="card">
+
 <h3>Metodología IKEA</h3>
+
 <p>
-Diseño tipo flat-pack optimizado para transporte y ensamblaje por el usuario.
+La metodología IKEA se fundamenta en el concepto flat-pack, permitiendo fabricar muebles desmontables optimizados para transporte, almacenamiento y ensamblaje por parte del usuario.
+Este sistema reduce costos logísticos y facilita la producción eficiente sin comprometer la calidad ni la experiencia del consumidor.
 </p>
+
+<br>
+
+<p>
+Además, esta metodología prioriza el diseño funcional, la simplicidad estructural y la adaptabilidad, aspectos fundamentales para el desarrollo de la cama propuesta en este proyecto.
+</p>
+
 <img src="Producto_IKEA/METODOIKEA.webp">
+
 </div>
 
 <div class="card">
+
 <h3>Análisis de Datos</h3>
+
 <p>
-Se analizaron variables como precio, categoría y calificación para entender el comportamiento del mercado.
+El análisis de datos se realizó utilizando herramientas de inteligencia de negocios como Power BI y bases de datos provenientes de plataformas especializadas como Kaggle.
+Se estudiaron variables relacionadas con precios, categorías, disponibilidad online y niveles de satisfacción de clientes.
 </p>
+
+<br>
+
+<p>
+Los resultados evidenciaron que la categoría cama mantiene una de las valoraciones más altas dentro del mercado, justificando así la elección del producto desarrollado.
+</p>
+
 <img src="Producto_IKEA/analisisdatos.png">
+
 </div>
 
 <div class="card">
+
 <h3>Dashboard</h3>
+
 <p>
-Visualización en Power BI para validar la viabilidad del producto.
+El dashboard permitió visualizar información estratégica relacionada con tendencias de consumo, distribución de precios y posicionamiento de categorías dentro del catálogo de IKEA.
 </p>
+
+<br>
+
+<p>
+Los gráficos mostraron que las categorías cama, sofá y armario representan las líneas de mayor inversión y relevancia comercial, destacando especialmente la estabilidad y aceptación de las camas dentro del mercado.
+</p>
+
 <img src="Producto_IKEA/Dashboard.png">
-</div>
 
 </div>
 
-<!-- ANÁLISIS -->
+</div>
+
+<!-- ANALISIS -->
+
 <div class="etapa-header">
 <h2>📊 Análisis del Informe</h2>
 </div>
@@ -192,39 +353,81 @@ Visualización en Power BI para validar la viabilidad del producto.
 <div class="cards">
 
 <div class="card">
+
 <h3>📈 Tendencias</h3>
+
 <p>
-Alta demanda de camas y preferencia por diseños funcionales y atractivos.
+El análisis de tendencias reveló una alta demanda de camas funcionales y visualmente atractivas dentro del mercado de muebles.
+Los consumidores actuales buscan productos fáciles de ensamblar, resistentes y adaptables a diferentes necesidades.
 </p>
+
+<br>
+
+<p>
+La categoría cama se posiciona entre las más relevantes dentro del catálogo de IKEA debido a su impacto en la calidad de vida y bienestar del usuario.
+</p>
+
 <img src="Producto_IKEA/Tendencias.png">
+
 </div>
 
 <div class="card">
+
 <h3>💰 Precios</h3>
+
 <p>
-Amplio rango de precios manteniendo buena percepción del cliente.
+El estudio de precios mostró que las camas mantienen una excelente percepción de valor independientemente de su rango de costo.
+La calificación promedio se mantiene constante incluso en productos de diferentes niveles de precio.
 </p>
+
+<br>
+
+<p>
+Esto demuestra que el diseño y funcionalidad representan factores más importantes para el consumidor que únicamente el valor económico del producto.
+</p>
+
 <img src="Producto_IKEA/Precios.png">
+
 </div>
 
 <div class="card">
+
 <h3>🎯 Posicionamiento</h3>
+
 <p>
-Producto orientado al público infantil con diseño innovador.
+El producto está orientado al público infantil y familiar, destacándose por su diseño innovador inspirado en automóviles y su facilidad de ensamblaje mediante encajes.
 </p>
+
+<br>
+
+<p>
+El análisis del mercado permitió identificar oportunidades dentro de la categoría dormitorio, fortaleciendo la propuesta y su viabilidad comercial.
+</p>
+
 <img src="Producto_IKEA/Posicionamiento.png">
+
 </div>
 
 <div class="card">
+
 <h3>⭐ Satisfacción</h3>
+
 <p>
-Altas calificaciones indican buena aceptación del mercado.
+Las camas presentan niveles de satisfacción superiores a otras categorías del catálogo, alcanzando valoraciones promedio cercanas a 5 estrellas.
 </p>
-</div>
+
+<br>
+
+<p>
+Este comportamiento evidencia la aceptación positiva del mercado hacia diseños funcionales, cómodos y visualmente atractivos, validando la propuesta desarrollada en el proyecto.
+</p>
 
 </div>
 
-<!-- IDEACIÓN -->
+</div>
+
+<!-- IDEACION -->
+
 <div class="etapa-header">
 <h2>💡 Ideación</h2>
 </div>
@@ -232,24 +435,40 @@ Altas calificaciones indican buena aceptación del mercado.
 <div class="cards">
 
 <div class="card">
+
 <h3>Lluvia de Ideas</h3>
+
 <p>
-Exploración de múltiples conceptos de diseño.
+Durante esta etapa se desarrollaron múltiples propuestas de diseño considerando funcionalidad, estética y facilidad de fabricación.
+La exploración creativa permitió seleccionar la mejor alternativa para el proyecto.
 </p>
+
 <img src="Producto_IKEA/lluviaideas.jpg">
+
 </div>
 
 <div class="card">
+
 <h3>Cama Auto</h3>
+
 <p>
-Diseño seleccionado por su innovación y atractivo visual.
+La propuesta seleccionada fue una cama con diseño de automóvil debido a su atractivo visual, originalidad y potencial de aceptación dentro del mercado infantil.
 </p>
+
+<br>
+
+<p>
+El diseño busca combinar entretenimiento, funcionalidad y seguridad, creando una experiencia atractiva para el usuario.
+</p>
+
 <img src="Producto_IKEA/camaauto.jpg">
+
 </div>
 
 </div>
 
 <!-- DISEÑO -->
+
 <div class="etapa-header">
 <h2>🛠️ Diseño y Fabricación</h2>
 </div>
@@ -257,9 +476,11 @@ Diseño seleccionado por su innovación y atractivo visual.
 <div class="cards">
 
 <div class="card">
+
 <h3>Fusion 360</h3>
+
 <p>
-Modelado digital con encajes precisos y dimensiones reales.
+El modelado digital se desarrolló en Fusion 360, permitiendo diseñar cada pieza con dimensiones precisas y sistemas de encaje optimizados para un ensamblaje eficiente.
 </p>
 
 <div class="multi-img">
@@ -268,20 +489,27 @@ Modelado digital con encajes precisos y dimensiones reales.
 <img src="Producto_IKEA/modelofusion3.jpg">
 <img src="Producto_IKEA/modelofusion4.jpg">
 </div>
+
 </div>
 
 <div class="card">
+
 <h3>Corte Láser</h3>
+
 <p>
-Fabricación precisa optimizando material.
+La fabricación mediante corte láser permitió obtener piezas exactas y reducir desperdicios de material, garantizando precisión y calidad en cada componente.
 </p>
+
 <img src="Producto_IKEA/cortelaser.png">
+
 </div>
 
 <div class="card">
+
 <h3>Ensamble</h3>
+
 <p>
-Encajes dentados sin tornillos para fácil armado.
+El sistema de ensamblaje fue diseñado utilizando encajes dentados, eliminando la necesidad de tornillos o adhesivos y facilitando el armado por parte del usuario.
 </p>
 
 <div class="multi-img">
@@ -294,10 +522,13 @@ Encajes dentados sin tornillos para fácil armado.
 <img src="Producto_IKEA/ensamble7.jpg">
 <img src="Producto_IKEA/ensamble8.jpg">
 </div>
+
 </div>
 
-<!-- VIDEO ENSAMBLE -->
+<!-- VIDEO -->
+
 <div class="card">
+
 <h3>🎥 Video de Ensamble</h3>
 
 <p>
@@ -314,6 +545,7 @@ Tu navegador no soporta videos HTML5.
 </div>
 
 <!-- EMPAQUE -->
+
 <div class="etapa-header">
 <h2>📦 Empaque</h2>
 </div>
@@ -321,17 +553,23 @@ Tu navegador no soporta videos HTML5.
 <div class="cards">
 
 <div class="card">
+
 <h3>Manual</h3>
+
 <p>
-Guía visual paso a paso para el usuario.
+El manual fue diseñado para guiar al usuario paso a paso durante el ensamblaje de la cama, utilizando instrucciones visuales simples y fáciles de comprender.
 </p>
+
 <img src="Producto_IKEA/manual.png">
+
 </div>
 
 <div class="card">
+
 <h3>Caja</h3>
+
 <p>
-Diseño ensamblable sin pegamento, fácil de transportar.
+El empaque fue diseñado para facilitar el transporte y almacenamiento del producto, utilizando un sistema ensamblable sin necesidad de pegamento.
 </p>
 
 <div class="multi-img">
@@ -346,6 +584,7 @@ Diseño ensamblable sin pegamento, fácil de transportar.
 </div>
 
 <!-- DESCARGABLES -->
+
 <div class="etapa-header">
 <h2>📂 Descargables</h2>
 </div>
@@ -353,39 +592,123 @@ Diseño ensamblable sin pegamento, fácil de transportar.
 <div class="cards">
 
 <div class="card">
+
+<h3>Manual del Producto</h3>
+
+<p>
+Documento con instrucciones detalladas para el ensamblaje y uso correcto de la cama.
+</p>
+
 <a href="Descargables_IKEA/MANUAL DEL PRODUCTO.pdf" class="btn-download">
-Manual
+<i class="fas fa-download"></i> Descargar Manual
 </a>
+
 </div>
 
 <div class="card">
+
+<h3>Lluvia de Ideas</h3>
+
+<p>
+Archivo que contiene las propuestas iniciales y conceptos desarrollados durante la etapa creativa.
+</p>
+
 <a href="Descargables_IKEA/LLUVIA DE IDEAS.pdf" class="btn-download">
-Ideas
+<i class="fas fa-download"></i> Descargar Ideas
 </a>
+
 </div>
 
 <div class="card">
+
+<h3>Archivo Fusion DXF</h3>
+
+<p>
+Diseño técnico en formato DXF utilizado para el proceso de fabricación y corte láser.
+</p>
+
 <a href="Descargables_IKEA/CamaLista.dxf" class="btn-download">
-Fusion
+<i class="fas fa-download"></i> Descargar Archivo
 </a>
+
 </div>
 
 <div class="card">
+
+<h3>Informe Final</h3>
+
+<p>
+Documento completo del proyecto con investigación, análisis, diseño y resultados obtenidos.
+</p>
+
 <a href="Descargables_IKEA/Informe_IKEA.pdf" class="btn-download">
-Informe
+<i class="fas fa-download"></i> Descargar Informe
 </a>
-</div>
 
 </div>
 
-<!-- CONCLUSIÓN -->
+</div>
+
+<!-- CONCLUSION -->
+
 <div class="highlight-text">
+
 <strong>Conclusión:</strong>
-El proyecto permitió integrar análisis de datos, diseño y fabricación bajo la metodología IKEA, logrando un producto funcional, innovador y alineado con las tendencias del mercado.
+
+El proyecto permitió integrar análisis de datos, diseño digital y fabricación modular bajo la metodología IKEA, desarrollando una propuesta innovadora y funcional alineada con las tendencias actuales del mercado.
+
+<br><br>
+
+Los resultados obtenidos mediante herramientas de inteligencia de negocios validaron la alta aceptación y viabilidad comercial de la categoría cama, demostrando que el diseño desarrollado responde de manera efectiva a las necesidades y preferencias del consumidor moderno.
+
 </div>
 
 </div>
 </div>
+
+<!-- MODAL IMAGEN -->
+
+<div id="imageModal" class="modal">
+
+<span class="close">&times;</span>
+
+<img class="modal-content" id="imgExpanded">
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+const modal = document.getElementById("imageModal");
+const modalImg = document.getElementById("imgExpanded");
+const images = document.querySelectorAll("img");
+const closeBtn = document.querySelector(".close");
+
+images.forEach(img => {
+
+img.addEventListener("click", function(){
+
+modal.style.display = "block";
+modalImg.src = this.src;
+
+});
+
+});
+
+closeBtn.onclick = function(){
+modal.style.display = "none";
+}
+
+modal.onclick = function(e){
+
+if(e.target !== modalImg){
+modal.style.display = "none";
+}
+
+}
+
+</script>
 
 </body>
 </html>
